@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #062F21;
+  --color-primary-light: #0B4230;
+  --color-primary-dark: #031D14;
+  
+  --color-accent: #D4AF37;
+  --color-accent-light: #E5C158;
+  --color-accent-dark: #B5952D;
+  
+  --color-neutral-dark: #121212;
+  --color-neutral-light: #F9F6F0;
+  --color-neutral-card: #1C1C1E;
+  --color-neutral-border: #2C2C2E;
+  
+  --font-heading: "Playfair Display", "Georgia", "serif";
+  --font-body: "Inter", "system-ui", "sans-serif";
+  
+  --shadow-premium: 0 12px 40px -12px rgba(0, 0, 0, 0.5);
+  --shadow-premium-hover: 0 20px 48px -10px rgba(212, 175, 55, 0.15);
+  --shadow-gold-glow: 0 0 15px rgba(212, 175, 55, 0.3);
+  
+  --radius-premium: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-neutral-dark);
+  color: var(--color-neutral-light);
+  overflow-x: hidden;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar for premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #121212;
+}
+::-webkit-scrollbar-thumb {
+  background: #2C2C2E;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar utility for category bar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Card Hover Glow effect rules */
+.premium-glow-card {
+  position: relative;
+}
+
+.premium-glow-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: radial-gradient(
+    250px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+    rgba(212, 175, 55, 0.12),
+    transparent 80%
+  );
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 16px;
+  transition: opacity 0.4s ease;
+}
+
+.premium-glow-card:hover::before {
+  opacity: 1;
+}
+
